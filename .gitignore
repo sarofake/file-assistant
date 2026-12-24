@@ -1,0 +1,18 @@
+# Rust / Tauri build output
+src-tauri/target/
+src-tauri/gen/
+
+# Node
+node_modules/
+
+# Local test output from the sample walkthrough
+sample/sorted-test/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Packaged artifact
+file-assistant.zip
+*.log

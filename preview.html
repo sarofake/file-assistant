@@ -1,0 +1,1958 @@
+<!-- File Assistant preview — Created by Saro. Generated from src/index.html + src/styles.css + src/main.js (same UI as the Windows app, demo data mode). Self-contained: no external assets. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Assistant — Created by Saro</title>
+    <style>
+/* File Assistant — Created by Saro
+   Professional dark desktop theme, vanilla CSS, no external assets. */
+
+:root {
+  --bg: #0d1117;
+  --bg-grad-a: #111827;
+  --bg-grad-b: #0b1220;
+  --surface: #161c26;
+  --surface-2: #1b2331;
+  --surface-3: #212b3d;
+  --border: #2a3548;
+  --border-soft: #232e40;
+  --text: #e8edf5;
+  --muted: #9aa8bd;
+  --faint: #6e7d94;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-ink: #04241f;
+  --violet: #818cf8;
+  --amber: #fbbf24;
+  --danger: #f87171;
+  --success: #34d399;
+  --radius: 14px;
+  --radius-small: 9px;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;
+  --sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgba(45, 212, 191, 0.13), transparent 60%),
+    radial-gradient(900px 480px at 96% -14%, rgba(129, 140, 248, 0.14), transparent 60%),
+    linear-gradient(160deg, var(--bg-grad-a), var(--bg-grad-b) 55%, var(--bg));
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.app {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 4px 2px 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.brand-mark {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  border-radius: 15px;
+  background: linear-gradient(140deg, #2dd4bf, #0ea5a4 42%, #6366f1);
+  box-shadow: 0 10px 26px rgba(20, 184, 166, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.brand-folder {
+  position: absolute;
+  left: 11px;
+  top: 19px;
+  width: 32px;
+  height: 23px;
+  border-radius: 4px 6px 6px 6px;
+  background: linear-gradient(180deg, #fff7e0, #fde68a);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.brand-folder::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 15px;
+  height: 7px;
+  border-radius: 4px 7px 0 0;
+  background: #fcd34d;
+}
+
+.brand-lines {
+  position: absolute;
+  left: 16px;
+  top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-lines i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #92600a;
+  opacity: 0.75;
+}
+
+.brand-lines i:nth-child(1) { width: 20px; }
+.brand-lines i:nth-child(2) { width: 14px; }
+.brand-lines i:nth-child(3) { width: 17px; }
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-text p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+.mode-badge {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.09);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mode-badge.is-demo {
+  color: var(--amber);
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.creator {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.creator strong {
+  color: var(--text);
+}
+
+/* ---------- Demo banner ---------- */
+
+.demo-banner {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.13), rgba(251, 191, 36, 0.05));
+  color: #fde9bd;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.demo-banner strong {
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ---------- Cards & controls ---------- */
+
+.card {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.controls {
+  padding: 16px 18px 12px;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.field label .optional {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.path-row {
+  display: flex;
+  gap: 8px;
+}
+
+.path-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+input[type="text"] {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text);
+  background: #0e141f;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  padding: 9px 11px;
+  outline: none;
+}
+
+input[type="text"]::placeholder {
+  color: var(--faint);
+  font-family: var(--sans);
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.field-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.checkbox-row {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  margin: 0 !important;
+  padding-bottom: 10px;
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text) !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-strong);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.controls-hint {
+  margin: 12px 0 2px;
+  color: var(--faint);
+  font-size: 12.5px;
+}
+
+.controls-hint em {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 620;
+  border-radius: var(--radius-small);
+  border: 1px solid transparent;
+  padding: 9px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease, opacity 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2dd4bf, #14b8a6);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5eead4, #2dd4bf);
+}
+
+.btn-scan {
+  font-size: 15px;
+  padding: 11px 26px;
+}
+
+.btn-secondary {
+  background: var(--surface-3);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #283449;
+  border-color: #36465f;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-small {
+  font-size: 12.5px;
+  padding: 6px 10px;
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Workspace panels ---------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(340px, 5fr) 7fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.panel {
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.panel-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.panel-head code,
+.action-note code,
+.modal-dest code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--accent);
+  background: rgba(45, 212, 191, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.panel-tools {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.empty-state {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 30px 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.empty-state p {
+  margin: 4px 0;
+}
+
+.empty-state strong {
+  color: var(--text);
+  font-size: 14.5px;
+}
+
+.empty-icon {
+  width: 44px;
+  height: 34px;
+  margin: 0 auto 12px;
+  border-radius: 5px 8px 8px 8px;
+  background: linear-gradient(180deg, #33415a, #26324a);
+  position: relative;
+}
+
+.empty-icon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 19px;
+  height: 9px;
+  border-radius: 5px 8px 0 0;
+  background: #2b3850;
+}
+
+/* ---------- Prefix groups ---------- */
+
+.groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.group-card {
+  border: 1px solid var(--border-soft);
+  background: #131a27;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.group-card:hover {
+  border-color: var(--border);
+  background: #151e2d;
+}
+
+.group-card.is-filtered {
+  border-color: var(--accent-strong);
+  background: rgba(45, 212, 191, 0.06);
+  box-shadow: 0 0 0 1px var(--accent-strong) inset;
+}
+
+.group-card.is-unselected {
+  opacity: 0.55;
+}
+
+.group-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prefix-badge {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b1220;
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+  border: none;
+  border-radius: 7px;
+  padding: 3px 10px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.prefix-badge.is-no-prefix {
+  background: linear-gradient(180deg, #c7d2fe, #818cf8);
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.group-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.group-filter-hint {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.group-card.is-filtered .group-filter-hint {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.group-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 11px;
+}
+
+.group-folder-row label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.group-folder-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.group-folder-row input.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+}
+
+.group-error {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* ---------- Preview table ---------- */
+
+.table-wrap {
+  max-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: #101623;
+}
+
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.preview-table th:nth-child(1) { width: 26%; }
+.preview-table th:nth-child(2) { width: 34%; }
+.preview-table th:nth-child(3) { width: 14%; }
+.preview-table th:nth-child(4) { width: 9%; }
+.preview-table th:nth-child(5) { width: 17%; }
+
+.preview-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #182134;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.preview-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #1b2536;
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.preview-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.preview-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.cell-filename {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.cell-job {
+  display: block;
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 10.5px;
+}
+
+.cell-prompt {
+  color: #cfd9e8;
+  overflow-wrap: break-word;
+}
+
+.cell-target {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.source-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 680;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.source-log {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.13);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.source-metadata {
+  color: #a5b4fc;
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.38);
+}
+
+.source-filename_fallback {
+  color: #fcd34d;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+}
+
+.prefix-chip {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.prefix-chip.is-no-prefix {
+  color: #c7d2fe;
+  font-size: 11.5px;
+}
+
+.empty-state-table {
+  border: none;
+  border-radius: 0;
+}
+
+/* ---------- Action bar & status ---------- */
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 18px;
+  flex-wrap: wrap;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.action-buttons .btn {
+  font-size: 14.5px;
+  padding: 11px 20px;
+}
+
+.action-note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  line-height: 1.55;
+  flex: 1 1 320px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-soft);
+  background: #101623;
+  border-radius: var(--radius);
+  padding: 11px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--violet);
+  flex: 0 0 auto;
+}
+
+.status-info .status-dot { background: var(--violet); }
+.status-success .status-dot { background: var(--success); box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
+.status-error .status-dot { background: var(--danger); box-shadow: 0 0 10px rgba(248, 113, 113, 0.7); }
+.status-busy .status-dot { background: var(--amber); animation: pulse 0.9s ease-in-out infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-error #statusText { color: #fecaca; }
+.status-success #statusText { color: #bbf7d0; }
+
+#statusText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.status-credit {
+  color: var(--faint);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- Modal ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #1e293c, #161e2c);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  padding: 24px 26px;
+}
+
+.modal h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.modal-summary {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.modal-group-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #121a29;
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.modal-group-row .modal-folder {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.modal-group-row .modal-count {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.modal-dest {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.modal-note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions .btn {
+  padding: 11px 22px;
+  font-size: 14.5px;
+}
+
+/* ---------- Scrollbars ---------- */
+
+.groups-list::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+.modal::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.groups-list::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb,
+.modal::-webkit-scrollbar-thumb {
+  background: #2c3a52;
+  border-radius: 6px;
+  border: 2px solid #101623;
+}
+
+/* ---------- Responsive (narrow window / chat preview) ---------- */
+
+@media (max-width: 980px) {
+  body {
+    padding: 14px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .control-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .groups-list,
+  .table-wrap {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-meta {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .path-row {
+    flex-wrap: wrap;
+  }
+
+  .path-row input[type="text"] {
+    flex: 1 1 100%;
+  }
+
+  .field-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .status-credit {
+    display: none;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-folder"></span>
+            <span class="brand-lines"><i></i><i></i><i></i></span>
+          </div>
+          <div class="brand-text">
+            <h1>File Assistant</h1>
+            <p>Sort Midjourney / ImStocker images by exact leading symbol prefix</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span id="modeBadge" class="mode-badge">Local &middot; Offline</span>
+          <span class="creator">Created by <strong>Saro</strong></span>
+        </div>
+      </header>
+
+      <div id="demoBanner" class="demo-banner" hidden>
+        <strong>Preview &mdash; demo data.</strong>
+        <span>
+          This is the real File Assistant interface running with sample files so you can try
+          scanning, filtering, renaming folders, moving and undoing. No files on your computer
+          are touched. The Windows app does the same with your real folders.
+        </span>
+      </div>
+
+      <section class="card controls" aria-label="Scan controls">
+        <div class="control-grid">
+          <div class="field">
+            <label for="sourcePath">Source folder</label>
+            <div class="path-row">
+              <input id="sourcePath" type="text" readonly placeholder="Folder containing your images" />
+              <button id="pickSourceBtn" class="btn btn-secondary" type="button">Select Source Folder</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="destPath">Destination folder</label>
+            <div class="path-row">
+              <input id="destPath" type="text" readonly placeholder="Where sorted subfolders will be created" />
+              <button id="pickDestBtn" class="btn btn-secondary" type="button">Select Destination Folder</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="logPath">Export log <span class="optional">(optional, CSV / JSON)</span></label>
+            <div class="path-row">
+              <input id="logPath" type="text" readonly placeholder="ImStocker Studio / Midjourney log" />
+              <button id="pickLogBtn" class="btn btn-secondary" type="button">Load Log CSV/JSON</button>
+              <button id="clearLogBtn" class="btn btn-ghost" type="button" title="Clear the loaded log">Clear</button>
+            </div>
+          </div>
+          <div class="field field-actions">
+            <label class="checkbox-row" for="recursiveToggle">
+              <input id="recursiveToggle" type="checkbox" />
+              <span>Include Subfolders</span>
+            </label>
+            <button id="scanBtn" class="btn btn-primary btn-scan" type="button">
+              <span id="scanBtnLabel">Scan / Dry Run</span>
+            </button>
+          </div>
+        </div>
+        <p class="controls-hint">
+          Dry run first: scanning only reads files and shows the exact prefix groups.
+          Nothing moves until you confirm <em>Move Selected Groups</em>.
+        </p>
+      </section>
+
+      <section class="stats" aria-label="Scan summary">
+        <div class="stat"><span class="stat-value" id="statFiles">0</span><span class="stat-label">Files found</span></div>
+        <div class="stat"><span class="stat-value" id="statGroups">0</span><span class="stat-label">Exact prefix groups</span></div>
+        <div class="stat"><span class="stat-value" id="statSelectedFiles">0</span><span class="stat-label">Files selected</span></div>
+        <div class="stat"><span class="stat-value" id="statSelectedGroups">0</span><span class="stat-label">Groups selected</span></div>
+      </section>
+
+      <main class="workspace">
+        <section class="card panel groups-panel" aria-label="Detected prefix groups">
+          <div class="panel-head">
+            <div>
+              <h2>Detected Prefix Groups</h2>
+              <p>Exact match only &mdash; <code>._</code>, <code>.._</code>, <code>..._</code> stay separate.</p>
+            </div>
+            <div class="panel-tools">
+              <button id="selectAllBtn" class="btn btn-ghost btn-small" type="button">Select all</button>
+              <button id="selectNoneBtn" class="btn btn-ghost btn-small" type="button">Select none</button>
+            </div>
+          </div>
+          <div id="groupsEmpty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true"></div>
+            <p><strong>No scan yet</strong></p>
+            <p>Select a source folder, optionally load your export log, then run Scan / Dry Run.</p>
+          </div>
+          <div id="groupsList" class="groups-list"></div>
+        </section>
+
+        <section class="card panel preview-panel" aria-label="File preview">
+          <div class="panel-head">
+            <div>
+              <h2>Preview</h2>
+              <p id="filterLabel">Showing all files. Click a prefix group to filter.</p>
+            </div>
+            <div class="panel-tools">
+              <button id="clearFilterBtn" class="btn btn-ghost btn-small" type="button" hidden>Show all</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th scope="col">Filename</th>
+                  <th scope="col">Original Prompt</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Prefix</th>
+                  <th scope="col">Target Folder</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+            <div id="tableEmpty" class="empty-state empty-state-table">
+              <p><strong>Nothing to preview yet</strong></p>
+              <p>Scanned files will appear here with their recovered prompt and target folder.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="card action-bar" aria-label="Move actions">
+        <div class="action-buttons">
+          <button id="moveBtn" class="btn btn-primary" type="button" disabled>Move Selected Groups</button>
+          <button id="undoBtn" class="btn btn-secondary" type="button" disabled>Undo Last Batch</button>
+        </div>
+        <p class="action-note">
+          Moves never overwrite: name clashes become <code>name_1.png</code>, <code>name_2.png</code>, &hellip;
+          A <code>symbol_map.json</code> and undo log are written to the destination.
+        </p>
+      </section>
+
+      <footer id="statusBar" class="status-bar status-info" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Ready.</span>
+        <span class="status-credit">File Assistant &middot; Created by Saro</span>
+      </footer>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">Move selected groups?</h2>
+        <p id="modalSummary" class="modal-summary"></p>
+        <div id="modalGroups" class="modal-groups"></div>
+        <p class="modal-dest">Destination: <code id="modalDest"></code></p>
+        <p class="modal-note">
+          Existing files are never overwritten, and you can reverse this with Undo Last Batch.
+        </p>
+        <div class="modal-actions">
+          <button id="modalCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="modalConfirmBtn" class="btn btn-primary" type="button">Move files</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+"use strict";
+
+/*
+ * File Assistant — Created by Saro
+ *
+ * Vanilla frontend for the Tauri v2 desktop app. When the page is opened
+ * outside Tauri (plain browser / chat preview) it runs the exact same UI in
+ * a clearly labelled demo mode with sample data, so the interface can be
+ * tried before downloading the Windows app. Demo mode never touches files.
+ *
+ * All file names and prompts are rendered with textContent (never
+ * innerHTML), so a crafted filename or prompt cannot inject markup.
+ */
+
+const tauriInvoke =
+  window.__TAURI__ && window.__TAURI__.core ? window.__TAURI__.core.invoke : null;
+const IS_TAURI = typeof tauriInvoke === "function";
+const IS_DEMO = !IS_TAURI;
+
+const DEMO_SOURCE = "C:\\Images\\Midjourney Downloads";
+const DEMO_DEST = "C:\\Images\\Sorted by Prefix";
+const DEMO_LOG = "C:\\Images\\imstocker-export-log.csv";
+
+/* Windows-safe folder names below are the exact values the Rust encoder
+ * (prefix.rs::to_windows_safe_folder) produces for these prefixes. */
+const DEMO_FOLDER_NAMES = {
+  "_:": "pfx_us_colon_2b88",
+  "_!": "pfx_us_bang_6f96",
+  "._": "pfx_dot_us_a4b7",
+  ".._": "pfx_dot_dot_us_0a85",
+  "..._": "pfx_dot_dot_dot_us_aa05",
+  "...._": "pfx_dot_dot_dot_dot_us_6278",
+  No_Prefix: "Group_No_Prefix",
+};
+
+/* [prefix, filename, original prompt, source_type, job_id] */
+const DEMO_FILES = [
+  ["_:", "saro_8f0c5c48-7e04-466a-9c91-62c5b90e200d_0.png", "_: Abstract Modern social media template, teal gradient waves --ar 4:5", "log", "8f0c5c48-7e04-466a-9c91-62c5b90e200d"],
+  ["_:", "saro_8f0c5c48-7e04-466a-9c91-62c5b90e200d_1.png", "_: Abstract Modern social media template, coral geometric shapes --ar 4:5", "log", "8f0c5c48-7e04-466a-9c91-62c5b90e200d"],
+  ["_:", "product_launch_poster.png", "_: Minimal product launch poster, soft studio light, copy space", "metadata", null],
+  ["_:", "saro_2c41aa90-91bd-4e77-b310-5d6f8a1c9e02_0.png", "_: Luxury perfume advertisement background, gold mist", "log", "2c41aa90-91bd-4e77-b310-5d6f8a1c9e02"],
+
+  ["_!", "saro_7d19c2b4-3a55-4f08-9c21-84e6b0d51a77_0.png", "_! Bold sale announcement template, red and black, huge typography", "log", "7d19c2b4-3a55-4f08-9c21-84e6b0d51a77"],
+  ["_!", "neon_city_poster.jpg", "_! Neon city poster, rain reflections, cinematic night", "metadata", null],
+  ["_!", "saro_7d19c2b4-3a55-4f08-9c21-84e6b0d51a77_1.png", "_! Bold sale announcement template, yellow burst background", "log", "7d19c2b4-3a55-4f08-9c21-84e6b0d51a77"],
+
+  ["._", "saro_51be07d3-c6a2-4d90-a845-19f3e72b6c40_0.png", "._ Modern social media template, pastel gradient, clean layout", "log", "51be07d3-c6a2-4d90-a845-19f3e72b6c40"],
+  ["._", "saro_51be07d3-c6a2-4d90-a845-19f3e72b6c40_1.png", "._ Modern social media template, mint and cream waves", "log", "51be07d3-c6a2-4d90-a845-19f3e72b6c40"],
+  ["._", "saro_51be07d3-c6a2-4d90-a845-19f3e72b6c40_2.png", "._ Modern social media template, lavender abstract blobs", "log", "51be07d3-c6a2-4d90-a845-19f3e72b6c40"],
+  ["._", "eid_greeting_card.png", "._ Elegant Eid greeting card background, gold crescent and lanterns", "metadata", null],
+  ["._", "saro_9aa31f58-0d47-4b6e-8f52-c41d9e07b3a6_0.webp", "._ Ramadan offer banner template, deep green and gold", "log", "9aa31f58-0d47-4b6e-8f52-c41d9e07b3a6"],
+
+  [".._", "saro_1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d_0.png", ".._ Pandora landscape, floating islands, bioluminescent forest", "log", "1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d"],
+  [".._", "saro_1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d_1.png", ".._ Pandora landscape at dawn, mist over the valley", "log", "1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d"],
+  [".._", "mountain_wallpaper.jpg", ".._ Layered mountain wallpaper, purple dusk gradient", "metadata", null],
+
+  ["..._", "saro_63f8d1a9-27c4-4e5b-b902-7a84c6d19f30_0.png", "..._ Forest concept art, ancient trees, god rays through fog", "log", "63f8d1a9-27c4-4e5b-b902-7a84c6d19f30"],
+  ["..._", "saro_63f8d1a9-27c4-4e5b-b902-7a84c6d19f30_1.png", "..._ Forest concept art, river bend, painterly style", "log", "63f8d1a9-27c4-4e5b-b902-7a84c6d19f30"],
+
+  ["...._", "saro_aa04e7c1-8b39-4d62-9e15-3f57b8c02d94_0.png", "...._ Deep space template, nebula clouds, star field copy space", "log", "aa04e7c1-8b39-4d62-9e15-3f57b8c02d94"],
+  ["...._", "space_banner.png", "...._ Deep space banner, planet horizon, dark blue nebula", "metadata", null],
+
+  ["No_Prefix", "abstract_modern_background.png", "Abstract Modern background, flowing silk waves, blue and violet", "log", null],
+  ["No_Prefix", "cozy_reading_corner.jpg", "Cozy reading corner by a rainy window, warm lamp light", "metadata", null],
+  ["No_Prefix", "winter_morning_walk.png", "winter_morning_walk", "filename_fallback", null],
+  ["No_Prefix", "dhaka_city_evening.webp", "dhaka_city_evening", "filename_fallback", null],
+];
+
+const SOURCE_LABELS = {
+  log: "Log",
+  metadata: "Metadata",
+  filename_fallback: "Filename fallback",
+};
+
+const state = {
+  sourceDir: "",
+  destRoot: "",
+  logPath: "",
+  recursive: false,
+  groups: [], // {original_prefix, safe_folder_name, folderName, selected, count, files[]}
+  filterPrefix: null,
+  busy: false,
+  canUndo: false,
+  demoSnapshot: null, // groups before a simulated move, for simulated undo
+  demoMovedCount: 0,
+};
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  modeBadge: $("modeBadge"),
+  demoBanner: $("demoBanner"),
+  sourcePath: $("sourcePath"),
+  destPath: $("destPath"),
+  logPath: $("logPath"),
+  recursiveToggle: $("recursiveToggle"),
+  pickSourceBtn: $("pickSourceBtn"),
+  pickDestBtn: $("pickDestBtn"),
+  pickLogBtn: $("pickLogBtn"),
+  clearLogBtn: $("clearLogBtn"),
+  scanBtn: $("scanBtn"),
+  scanBtnLabel: $("scanBtnLabel"),
+  statFiles: $("statFiles"),
+  statGroups: $("statGroups"),
+  statSelectedFiles: $("statSelectedFiles"),
+  statSelectedGroups: $("statSelectedGroups"),
+  groupsList: $("groupsList"),
+  groupsEmpty: $("groupsEmpty"),
+  selectAllBtn: $("selectAllBtn"),
+  selectNoneBtn: $("selectNoneBtn"),
+  filterLabel: $("filterLabel"),
+  clearFilterBtn: $("clearFilterBtn"),
+  tableBody: $("tableBody"),
+  tableEmpty: $("tableEmpty"),
+  moveBtn: $("moveBtn"),
+  undoBtn: $("undoBtn"),
+  statusBar: $("statusBar"),
+  statusText: $("statusText"),
+  modalOverlay: $("modalOverlay"),
+  modalSummary: $("modalSummary"),
+  modalGroups: $("modalGroups"),
+  modalDest: $("modalDest"),
+  modalCancelBtn: $("modalCancelBtn"),
+  modalConfirmBtn: $("modalConfirmBtn"),
+};
+
+/* ---------------- helpers ---------------- */
+
+function makeEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function setStatus(message, kind) {
+  els.statusText.textContent = message;
+  els.statusBar.className = "status-bar status-" + (kind || "info");
+}
+
+function setBusy(busy, label) {
+  state.busy = busy;
+  els.scanBtnLabel.textContent = busy && label ? label : "Scan / Dry Run";
+  renderActions();
+}
+
+function plural(count, singular, pluralForm) {
+  return count + " " + (count === 1 ? singular : pluralForm || singular + "s");
+}
+
+/* Mirror of prefix.rs::validate_folder_name so problems are caught while
+ * typing; the Rust side validates again before anything moves. */
+function validateFolderName(name) {
+  if (!name) return "Folder name cannot be empty.";
+  if (name !== name.trim()) return "Folder name cannot start or end with a space.";
+  if (name === "." || name === "..") return "That folder name is not allowed.";
+  if (name.endsWith(".")) return "Folder name cannot end with a dot (Windows strips trailing dots).";
+  const forbidden = '\\/:*?"<>|';
+  for (const ch of name) {
+    if (forbidden.includes(ch)) {
+      return 'Folder name contains "' + ch + '", which Windows does not allow in folder names.';
+    }
+    if (ch.charCodeAt(0) < 32) return "Folder name contains a control character.";
+  }
+  const stem = name.split(".")[0].toUpperCase();
+  const reserved = ["CON", "PRN", "AUX", "NUL"];
+  for (let i = 1; i <= 9; i += 1) reserved.push("COM" + i, "LPT" + i);
+  if (reserved.includes(stem)) return "That is a reserved Windows device name.";
+  if (name.length > 200) return "Folder name is too long (200 characters maximum).";
+  return null;
+}
+
+function selectedGroups() {
+  return state.groups.filter((g) => g.selected && g.files.length > 0);
+}
+
+function folderNameProblems() {
+  const problems = [];
+  const seen = new Map();
+  for (const group of selectedGroups()) {
+    const error = validateFolderName(group.folderName);
+    if (error) problems.push({ group, error });
+    const key = group.folderName.toLowerCase();
+    if (seen.has(key)) {
+      problems.push({
+        group,
+        error:
+          'Another selected group also uses the folder "' + group.folderName +
+          '". Give each prefix group its own folder name.',
+      });
+    } else {
+      seen.set(key, group);
+    }
+  }
+  return problems;
+}
+
+/* ---------------- demo data ---------------- */
+
+function buildDemoGroups() {
+  const order = ["_:", "_!", "._", ".._", "..._", "...._", "No_Prefix"];
+  const byPrefix = new Map();
+  for (const prefix of order) {
+    byPrefix.set(prefix, {
+      original_prefix: prefix,
+      safe_folder_name: DEMO_FOLDER_NAMES[prefix],
+      folderName: DEMO_FOLDER_NAMES[prefix],
+      selected: true,
+      count: 0,
+      files: [],
+    });
+  }
+  for (const [prefix, filename, prompt, sourceType, jobId] of DEMO_FILES) {
+    const group = byPrefix.get(prefix);
+    group.files.push({
+      source_path: DEMO_SOURCE + "\\" + filename,
+      filename,
+      original_prompt: prompt,
+      source_type: sourceType,
+      job_id: jobId,
+      original_prefix: prefix,
+      safe_folder_name: DEMO_FOLDER_NAMES[prefix],
+    });
+    group.count = group.files.length;
+  }
+  return order.map((prefix) => byPrefix.get(prefix));
+}
+
+function normaliseGroups(rawGroups) {
+  return (rawGroups || []).map((g) => ({
+    original_prefix: g.original_prefix,
+    safe_folder_name: g.safe_folder_name,
+    folderName: g.safe_folder_name,
+    selected: true,
+    count: g.count,
+    files: g.files || [],
+  }));
+}
+
+/* ---------------- rendering ---------------- */
+
+function renderPaths() {
+  els.sourcePath.value = state.sourceDir;
+  els.destPath.value = state.destRoot;
+  els.logPath.value = state.logPath;
+  els.recursiveToggle.checked = state.recursive;
+  els.clearLogBtn.disabled = state.busy || !state.logPath;
+}
+
+function renderStats() {
+  const totalFiles = state.groups.reduce((sum, g) => sum + g.files.length, 0);
+  const chosen = selectedGroups();
+  const chosenFiles = chosen.reduce((sum, g) => sum + g.files.length, 0);
+  els.statFiles.textContent = String(totalFiles);
+  els.statGroups.textContent = String(state.groups.length);
+  els.statSelectedFiles.textContent = String(chosenFiles);
+  els.statSelectedGroups.textContent = String(chosen.length);
+}
+
+function renderGroups() {
+  els.groupsList.replaceChildren();
+  els.groupsEmpty.hidden = state.groups.length > 0;
+  const problems = new Map(folderNameProblems().map((p) => [p.group, p.error]));
+
+  for (const group of state.groups) {
+    const card = makeEl("div", "group-card");
+    if (state.filterPrefix === group.original_prefix) card.classList.add("is-filtered");
+    if (!group.selected) card.classList.add("is-unselected");
+
+    const top = makeEl("div", "group-top");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = group.selected;
+    checkbox.setAttribute(
+      "aria-label",
+      "Select prefix group " + group.original_prefix + " for moving"
+    );
+    checkbox.addEventListener("click", (event) => event.stopPropagation());
+    checkbox.addEventListener("change", () => {
+      group.selected = checkbox.checked;
+      renderAll();
+    });
+
+    const badge = makeEl(
+      "button",
+      "prefix-badge" + (group.original_prefix === "No_Prefix" ? " is-no-prefix" : ""),
+      group.original_prefix
+    );
+    badge.type = "button";
+    badge.title = "Filter the preview to this exact prefix";
+    badge.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleFilter(group.original_prefix);
+    });
+
+    const count = makeEl("span", "group-count", plural(group.files.length, "file"));
+    const hint = makeEl(
+      "span",
+      "group-filter-hint",
+      state.filterPrefix === group.original_prefix ? "Filtering — click to clear" : "Click to filter"
+    );
+    top.append(checkbox, badge, count, hint);
+
+    const folderRow = makeEl("div", "group-folder-row");
+    const label = makeEl("label", null, "Folder");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = group.folderName;
+    input.spellcheck = false;
+    input.setAttribute(
+      "aria-label",
+      "Windows folder name for prefix " + group.original_prefix
+    );
+    const error = problems.get(group);
+    if (error) input.classList.add("is-invalid");
+    input.addEventListener("click", (event) => event.stopPropagation());
+    input.addEventListener("input", () => {
+      group.folderName = input.value;
+      const problem = validateFolderName(group.folderName);
+      input.classList.toggle("is-invalid", Boolean(problem));
+      const errorNode = card.querySelector(".group-error");
+      if (errorNode) {
+        errorNode.textContent = problem || "";
+        errorNode.hidden = !problem;
+      }
+      renderTable();
+      renderActions();
+    });
+    folderRow.append(label, input);
+
+    const errorNode = makeEl("p", "group-error", error || "");
+    errorNode.hidden = !error;
+
+    card.append(top, folderRow, errorNode);
+    card.addEventListener("click", () => toggleFilter(group.original_prefix));
+    els.groupsList.appendChild(card);
+  }
+}
+
+function visibleFiles() {
+  const rows = [];
+  for (const group of state.groups) {
+    if (state.filterPrefix && group.original_prefix !== state.filterPrefix) continue;
+    for (const file of group.files) rows.push({ group, file });
+  }
+  return rows;
+}
+
+function renderTable() {
+  const rows = visibleFiles();
+  els.tableBody.replaceChildren();
+  els.tableEmpty.hidden = rows.length > 0;
+  els.clearFilterBtn.hidden = !state.filterPrefix;
+  els.filterLabel.textContent = state.filterPrefix
+    ? "Showing " + plural(rows.length, "file") + " with exact prefix " + state.filterPrefix +
+      ". Click the group again to show all."
+    : "Showing all " + plural(rows.length, "file") + ". Click a prefix group to filter.";
+
+  for (const { group, file } of rows) {
+    const tr = document.createElement("tr");
+
+    const filenameCell = makeEl("td", "cell-filename");
+    filenameCell.appendChild(makeEl("span", null, file.filename));
+    if (file.job_id) {
+      filenameCell.appendChild(makeEl("span", "cell-job", "Job " + file.job_id));
+    }
+
+    const promptCell = makeEl("td", "cell-prompt", file.original_prompt);
+
+    const sourceCell = document.createElement("td");
+    sourceCell.appendChild(
+      makeEl(
+        "span",
+        "source-pill source-" + file.source_type,
+        SOURCE_LABELS[file.source_type] || file.source_type
+      )
+    );
+
+    const prefixCell = document.createElement("td");
+    prefixCell.appendChild(
+      makeEl(
+        "span",
+        "prefix-chip" + (file.original_prefix === "No_Prefix" ? " is-no-prefix" : ""),
+        file.original_prefix
+      )
+    );
+
+    const targetCell = makeEl("td", "cell-target", group.folderName || "(invalid folder name)");
+
+    tr.append(filenameCell, promptCell, sourceCell, prefixCell, targetCell);
+    els.tableBody.appendChild(tr);
+  }
+}
+
+function renderActions() {
+  const chosen = selectedGroups();
+  const chosenFiles = chosen.reduce((sum, g) => sum + g.files.length, 0);
+  const problems = folderNameProblems();
+  els.moveBtn.disabled =
+    state.busy || chosen.length === 0 || problems.length > 0 || !state.destRoot;
+  els.moveBtn.textContent =
+    chosenFiles > 0
+      ? "Move Selected Groups (" + plural(chosenFiles, "file") + ")"
+      : "Move Selected Groups";
+  els.undoBtn.disabled = state.busy || !state.canUndo || !state.destRoot;
+  els.scanBtn.disabled = state.busy;
+  els.pickSourceBtn.disabled = state.busy;
+  els.pickDestBtn.disabled = state.busy;
+  els.pickLogBtn.disabled = state.busy;
+  els.selectAllBtn.disabled = state.busy || state.groups.length === 0;
+  els.selectNoneBtn.disabled = state.busy || state.groups.length === 0;
+  els.clearLogBtn.disabled = state.busy || !state.logPath;
+}
+
+function renderAll() {
+  renderPaths();
+  renderStats();
+  renderGroups();
+  renderTable();
+  renderActions();
+}
+
+function toggleFilter(prefix) {
+  state.filterPrefix = state.filterPrefix === prefix ? null : prefix;
+  renderGroups();
+  renderTable();
+}
+
+/* ---------------- native pickers (Tauri) ---------------- */
+
+async function pickWithDialog(options) {
+  const result = await tauriInvoke("plugin:dialog|open", { options });
+  if (result === null || result === undefined) return null; // user cancelled
+  return Array.isArray(result) ? result[0] || null : result;
+}
+
+async function pickFolder(kind) {
+  if (IS_DEMO) {
+    setStatus(
+      "Preview mode: the native folder picker only exists in the Windows app, so the demo " +
+        (kind === "source" ? "source" : "destination") +
+        " path is prefilled. Scan, filtering, folder renaming, Move and Undo all work here with demo data.",
+      "info"
+    );
+    return;
+  }
+  try {
+    const picked = await pickWithDialog({
+      directory: true,
+      multiple: false,
+      title:
+        kind === "source"
+          ? "Select the source folder containing your images"
+          : "Select the destination folder for sorted subfolders",
+    });
+    if (!picked) {
+      setStatus("Folder selection cancelled.", "info");
+      return;
+    }
+    if (kind === "source") {
+      state.sourceDir = picked;
+      setStatus("Source folder selected. Run Scan / Dry Run when ready.", "info");
+    } else {
+      state.destRoot = picked;
+      state.canUndo = true; // an undo log may already exist there; Rust reports clearly if not
+      setStatus("Destination folder selected.", "info");
+    }
+    renderAll();
+  } catch (error) {
+    setStatus("Could not open the folder picker: " + String(error), "error");
+  }
+}
+
+async function pickLog() {
+  if (IS_DEMO) {
+    state.logPath = DEMO_LOG;
+    renderAll();
+    setStatus("Demo log loaded: imstocker-export-log.csv (sample data).", "info");
+    return;
+  }
+  try {
+    const picked = await pickWithDialog({
+      directory: false,
+      multiple: false,
+      title: "Select the ImStocker Studio / Midjourney export log",
+      filters: [{ name: "Export log (CSV / JSON)", extensions: ["csv", "json"] }],
+    });
+    if (!picked) {
+      setStatus("Log selection cancelled.", "info");
+      return;
+    }
+    state.logPath = picked;
+    renderAll();
+    setStatus("Log file loaded. It will be matched by Job ID first, then filename.", "info");
+  } catch (error) {
+    setStatus("Could not open the log picker: " + String(error), "error");
+  }
+}
+
+/* ---------------- scan ---------------- */
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function runScan(options) {
+  const quiet = options && options.quiet;
+  if (IS_DEMO) {
+    if (!quiet) {
+      setBusy(true, "Scanning…");
+      setStatus("Scanning demo folder and recovering original prompts…", "busy");
+      await wait(520);
+    }
+    state.groups = buildDemoGroups();
+    state.filterPrefix = null;
+    state.demoSnapshot = null;
+    setBusy(false);
+    renderAll();
+    const total = state.groups.reduce((sum, g) => sum + g.files.length, 0);
+    setStatus(
+      "Preview scan complete: " + plural(total, "file") + " in " +
+        plural(state.groups.length, "exact prefix group") +
+        " (_:, _!, ._, .._, ..._, ...._ and No_Prefix stay separate). " +
+        "Click a group to filter, edit a folder name, then try Move Selected Groups.",
+      "success"
+    );
+    return;
+  }
+
+  if (!state.sourceDir) {
+    setStatus("Select a source folder first, then run Scan / Dry Run.", "error");
+    return;
+  }
+  setBusy(true, "Scanning…");
+  setStatus("Scanning " + state.sourceDir + " and recovering original prompts…", "busy");
+  try {
+    const result = await tauriInvoke("scan_folder", {
+      sourceDir: state.sourceDir,
+      logPath: state.logPath || null,
+      recursive: state.recursive,
+    });
+    state.groups = normaliseGroups(result.groups);
+    state.filterPrefix = null;
+    renderAll();
+    if (result.total_files === 0) {
+      setStatus(
+        "Scan complete: no PNG, JPG, JPEG or WebP images were found in that folder" +
+          (state.recursive ? " (including subfolders)." : ". Tick Include Subfolders to search deeper."),
+        "info"
+      );
+    } else {
+      setStatus(
+        "Scan complete (dry run — nothing moved): " + plural(result.total_files, "file") +
+          " in " + plural(result.group_count, "exact prefix group") +
+          ". Review the groups, then Move Selected Groups.",
+        "success"
+      );
+    }
+  } catch (error) {
+    setStatus("Scan failed: " + String(error), "error");
+  } finally {
+    setBusy(false);
+    renderAll();
+  }
+}
+
+/* ---------------- move & undo ---------------- */
+
+function openMoveModal() {
+  const chosen = selectedGroups();
+  if (chosen.length === 0) return;
+  const problems = folderNameProblems();
+  if (problems.length > 0) {
+    setStatus(problems[0].error, "error");
+    return;
+  }
+  if (!state.destRoot) {
+    setStatus("Select a destination folder before moving files.", "error");
+    return;
+  }
+  const fileCount = chosen.reduce((sum, g) => sum + g.files.length, 0);
+  els.modalSummary.textContent =
+    "Move " + plural(fileCount, "file") + " from " + plural(chosen.length, "prefix group") +
+    " into the subfolders below?" +
+    (IS_DEMO ? " This preview simulates the move with demo data — no real files are touched." : "");
+
+  els.modalGroups.replaceChildren();
+  for (const group of chosen) {
+    const row = makeEl("div", "modal-group-row");
+    row.appendChild(
+      makeEl(
+        "span",
+        "prefix-badge" + (group.original_prefix === "No_Prefix" ? " is-no-prefix" : ""),
+        group.original_prefix
+      )
+    );
+    row.appendChild(makeEl("span", "modal-folder", group.folderName));
+    row.appendChild(makeEl("span", "modal-count", plural(group.files.length, "file")));
+    els.modalGroups.appendChild(row);
+  }
+  els.modalDest.textContent = state.destRoot;
+  els.modalConfirmBtn.textContent = IS_DEMO ? "Simulate move" : "Move files";
+  els.modalOverlay.hidden = false;
+  els.modalConfirmBtn.focus();
+}
+
+function closeMoveModal() {
+  els.modalOverlay.hidden = true;
+}
+
+async function confirmMove() {
+  closeMoveModal();
+  const chosen = selectedGroups();
+  const fileCount = chosen.reduce((sum, g) => sum + g.files.length, 0);
+
+  if (IS_DEMO) {
+    setBusy(true);
+    setStatus("Simulating move of " + plural(fileCount, "demo file") + "…", "busy");
+    await wait(650);
+    state.demoSnapshot = state.groups;
+    state.demoMovedCount = fileCount;
+    const chosenPrefixes = new Set(chosen.map((g) => g.original_prefix));
+    state.groups = state.groups.filter((g) => !chosenPrefixes.has(g.original_prefix));
+    if (state.filterPrefix && chosenPrefixes.has(state.filterPrefix)) {
+      state.filterPrefix = null;
+    }
+    state.canUndo = true;
+    setBusy(false);
+    renderAll();
+    setStatus(
+      "Preview move simulated: " + plural(fileCount, "file") + " from " +
+        plural(chosen.length, "group") + " would move into " + state.destRoot +
+        ", with symbol_map.json and undo_last_batch.json written there. " +
+        "Try Undo Last Batch to bring them back.",
+      "success"
+    );
+    return;
+  }
+
+  setBusy(true);
+  setStatus("Moving " + plural(fileCount, "file") + "…", "busy");
+  try {
+    const summary = await tauriInvoke("apply_moves", {
+      groups: chosen.map((g) => ({
+        original_prefix: g.original_prefix,
+        folder_name: g.folderName,
+        source_paths: g.files.map((f) => f.source_path),
+      })),
+      destRoot: state.destRoot,
+    });
+    state.canUndo = true;
+    let message =
+      "Moved " + plural(summary.moved_count, "file") + " from " +
+      plural(summary.groups_moved, "group") + " into " + summary.dest_root +
+      ". symbol_map.json and undo_last_batch.json were written there.";
+    if (summary.skipped_count > 0) {
+      message +=
+        " Skipped " + plural(summary.skipped_count, "file") + ": " +
+        (summary.errors || []).slice(0, 3).join(" ");
+    }
+    setStatus(message, summary.skipped_count > 0 ? "info" : "success");
+    // Rescan so the preview reflects what is actually left in the source.
+    const keepStatus = els.statusText.textContent;
+    const keepKind = summary.skipped_count > 0 ? "info" : "success";
+    await runScan({ quiet: true });
+    setStatus(keepStatus, keepKind);
+  } catch (error) {
+    setStatus("Move failed: " + String(error), "error");
+  } finally {
+    setBusy(false);
+    renderAll();
+  }
+}
+
+async function runUndo() {
+  if (IS_DEMO) {
+    if (!state.demoSnapshot) {
+      setStatus("Nothing to undo in this preview yet — simulate a move first.", "info");
+      return;
+    }
+    setBusy(true);
+    setStatus("Simulating undo…", "busy");
+    await wait(550);
+    state.groups = state.demoSnapshot;
+    state.demoSnapshot = null;
+    state.filterPrefix = null;
+    state.canUndo = false;
+    setBusy(false);
+    renderAll();
+    setStatus(
+      "Preview undo simulated: " + plural(state.demoMovedCount, "file") +
+        " restored to " + state.sourceDir + ". In the Windows app, Undo Last Batch " +
+        "reads undo_last_batch.json and moves the real files back.",
+      "success"
+    );
+    return;
+  }
+
+  if (!state.destRoot) {
+    setStatus("Select the destination folder that contains undo_last_batch.json first.", "error");
+    return;
+  }
+  setBusy(true);
+  setStatus("Undoing the last batch from " + state.destRoot + "…", "busy");
+  try {
+    const summary = await tauriInvoke("undo_last_batch", { destRoot: state.destRoot });
+    let message = "Undo complete: restored " + plural(summary.restored_count, "file") + ".";
+    if (summary.skipped_count > 0) {
+      message +=
+        " Skipped " + plural(summary.skipped_count, "file") + "." +
+        (summary.missing && summary.missing.length
+          ? " Missing: " + summary.missing.slice(0, 3).join(", ")
+          : "") +
+        ((summary.errors || []).length ? " " + summary.errors.slice(0, 2).join(" ") : "");
+    }
+    const kind = summary.skipped_count > 0 ? "info" : "success";
+    if (summary.skipped_count === 0) state.canUndo = false;
+    setStatus(message, kind);
+    if (state.sourceDir) {
+      await runScan({ quiet: true });
+      setStatus(message, kind);
+    }
+  } catch (error) {
+    setStatus("Undo failed: " + String(error), "error");
+  } finally {
+    setBusy(false);
+    renderAll();
+  }
+}
+
+/* ---------------- wiring ---------------- */
+
+els.pickSourceBtn.addEventListener("click", () => pickFolder("source"));
+els.pickDestBtn.addEventListener("click", () => pickFolder("dest"));
+els.pickLogBtn.addEventListener("click", pickLog);
+els.clearLogBtn.addEventListener("click", () => {
+  state.logPath = "";
+  renderAll();
+  setStatus(
+    IS_DEMO
+      ? "Demo log cleared. Prompts would then come from PNG metadata, then the filename. Load Log CSV/JSON brings the demo log back."
+      : "Log cleared. Prompts will come from embedded metadata, then the filename.",
+    "info"
+  );
+});
+els.recursiveToggle.addEventListener("change", () => {
+  state.recursive = els.recursiveToggle.checked;
+  setStatus(
+    state.recursive
+      ? "Include Subfolders is on: the next scan searches nested folders too."
+      : "Include Subfolders is off: the next scan only reads the top folder.",
+    "info"
+  );
+});
+els.scanBtn.addEventListener("click", () => runScan());
+els.selectAllBtn.addEventListener("click", () => {
+  state.groups.forEach((g) => { g.selected = true; });
+  renderAll();
+});
+els.selectNoneBtn.addEventListener("click", () => {
+  state.groups.forEach((g) => { g.selected = false; });
+  renderAll();
+});
+els.clearFilterBtn.addEventListener("click", () => {
+  state.filterPrefix = null;
+  renderGroups();
+  renderTable();
+});
+els.moveBtn.addEventListener("click", openMoveModal);
+els.undoBtn.addEventListener("click", runUndo);
+els.modalCancelBtn.addEventListener("click", closeMoveModal);
+els.modalConfirmBtn.addEventListener("click", confirmMove);
+els.modalOverlay.addEventListener("click", (event) => {
+  if (event.target === els.modalOverlay) closeMoveModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !els.modalOverlay.hidden) closeMoveModal();
+});
+
+/* ---------------- start ---------------- */
+
+if (IS_DEMO) {
+  state.sourceDir = DEMO_SOURCE;
+  state.destRoot = DEMO_DEST;
+  state.logPath = DEMO_LOG;
+  els.demoBanner.hidden = false;
+  els.modeBadge.textContent = "Preview — demo data";
+  els.modeBadge.classList.add("is-demo");
+  renderAll();
+  runScan({ quiet: true });
+} else {
+  renderAll();
+  setStatus(
+    "Ready. Select a source folder, optionally load your ImStocker / Midjourney log, then Scan / Dry Run.",
+    "info"
+  );
+}
+
+</script>
+  </body>
+</html>

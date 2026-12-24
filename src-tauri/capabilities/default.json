@@ -1,0 +1,1 @@
+{"$schema":"../gen/schemas/desktop-schema.json","description":"Default capability for the main File Assistant window: core commands plus the native open dialog for folder/log pickers.","identifier":"default","permissions":["core:default","dialog:allow-open"],"windows":["main"]}

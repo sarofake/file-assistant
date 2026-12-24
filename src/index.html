@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Assistant — Created by Saro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-folder"></span>
+            <span class="brand-lines"><i></i><i></i><i></i></span>
+          </div>
+          <div class="brand-text">
+            <h1>File Assistant</h1>
+            <p>Sort Midjourney / ImStocker images by exact leading symbol prefix</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span id="modeBadge" class="mode-badge">Local &middot; Offline</span>
+          <span class="creator">Created by <strong>Saro</strong></span>
+        </div>
+      </header>
+
+      <div id="demoBanner" class="demo-banner" hidden>
+        <strong>Preview &mdash; demo data.</strong>
+        <span>
+          This is the real File Assistant interface running with sample files so you can try
+          scanning, filtering, renaming folders, moving and undoing. No files on your computer
+          are touched. The Windows app does the same with your real folders.
+        </span>
+      </div>
+
+      <section class="card controls" aria-label="Scan controls">
+        <div class="control-grid">
+          <div class="field">
+            <label for="sourcePath">Source folder</label>
+            <div class="path-row">
+              <input id="sourcePath" type="text" readonly placeholder="Folder containing your images" />
+              <button id="pickSourceBtn" class="btn btn-secondary" type="button">Select Source Folder</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="destPath">Destination folder <span class="optional">(optional — defaults to the source folder)</span></label>
+            <div class="path-row">
+              <input id="destPath" type="text" readonly placeholder="Leave empty to create group folders inside the source folder" />
+              <button id="pickDestBtn" class="btn btn-secondary" type="button">Select Destination Folder</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="logPath">Export log <span class="optional">(optional, JSON)</span></label>
+            <div class="path-row">
+              <input id="logPath" type="text" readonly placeholder="ImStocker Studio / Midjourney log" />
+              <button id="pickLogBtn" class="btn btn-secondary" type="button">Load Log JSON</button>
+              <button id="clearLogBtn" class="btn btn-ghost" type="button" title="Clear the loaded log">Clear</button>
+            </div>
+          </div>
+          <div class="field field-actions">
+            <div class="action-toggles">
+              <label class="select-row" for="groupBySelect">
+                <span>Group by</span>
+                <select id="groupBySelect">
+                  <option value="prefix" selected>Prefix</option>
+                  <option value="suffix">Suffix</option>
+                </select>
+              </label>
+              <label class="checkbox-row" for="recursiveToggle">
+                <input id="recursiveToggle" type="checkbox" />
+                <span>Include Subfolders</span>
+              </label>
+            </div>
+            <button id="scanBtn" class="btn btn-primary btn-scan" type="button">
+              <span id="scanBtnLabel">Scan / Dry Run</span>
+            </button>
+          </div>
+        </div>
+        <p class="controls-hint">
+          Dry run first: scanning only reads files and shows the exact prefix groups.
+          Nothing moves until you confirm <em>Move Selected Groups</em>.
+        </p>
+      </section>
+
+      <section class="stats" aria-label="Scan summary">
+        <div class="stat"><span class="stat-value" id="statFiles">0</span><span class="stat-label">Files found</span></div>
+        <div class="stat"><span class="stat-value" id="statGroups">0</span><span class="stat-label">Exact prefix groups</span></div>
+        <div class="stat"><span class="stat-value" id="statSelectedFiles">0</span><span class="stat-label">Files selected</span></div>
+        <div class="stat"><span class="stat-value" id="statSelectedGroups">0</span><span class="stat-label">Groups selected</span></div>
+      </section>
+
+      <main class="workspace">
+        <section class="card panel groups-panel" aria-label="Detected prefix groups">
+          <div class="panel-head">
+            <div>
+              <h2>Detected Groups</h2>
+              <p>Exact match only &mdash; <code>._</code>, <code>.._</code>, <code>..._</code> stay separate.</p>
+            </div>
+            <div class="panel-tools">
+              <button id="selectAllBtn" class="btn btn-ghost btn-small" type="button">Select all</button>
+              <button id="selectNoneBtn" class="btn btn-ghost btn-small" type="button">Select none</button>
+            </div>
+          </div>
+          <div id="groupsEmpty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true"></div>
+            <p><strong>No scan yet</strong></p>
+            <p>Select a source folder, optionally load your export log, then run Scan / Dry Run.</p>
+          </div>
+          <div id="groupsList" class="groups-list"></div>
+        </section>
+
+        <section class="card panel preview-panel" aria-label="File preview">
+          <div class="panel-head">
+            <div>
+              <h2>Preview</h2>
+              <p id="filterLabel">Showing all files. Click a prefix group to filter.</p>
+            </div>
+            <div class="panel-tools">
+              <button id="clearFilterBtn" class="btn btn-ghost btn-small" type="button" hidden>Show all</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th scope="col">Filename</th>
+                  <th scope="col">Original Prompt</th>
+                  <th scope="col">Source</th>
+                  <th id="prefixGroupHeader" scope="col">Prefix</th>
+                  <th scope="col">Target Folder</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+            <div id="tableEmpty" class="empty-state empty-state-table">
+              <p><strong>Nothing to preview yet</strong></p>
+              <p>Scanned files will appear here with their recovered prompt and target folder.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="card action-bar" aria-label="Move actions">
+        <div class="action-buttons">
+          <button id="moveBtn" class="btn btn-primary" type="button" disabled>Move Selected Groups</button>
+          <button id="undoBtn" class="btn btn-secondary" type="button" disabled>Undo Last Batch</button>
+        </div>
+        <p class="action-note">
+          Moves never overwrite: name clashes become <code>name_1.png</code>, <code>name_2.png</code>, &hellip;
+          A <code>symbol_map.json</code> and undo log are written to the destination.
+        </p>
+      </section>
+
+      <footer id="statusBar" class="status-bar status-info" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Ready.</span>
+        <span class="status-credit">File Assistant &middot; Created by Saro</span>
+      </footer>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">Move selected groups?</h2>
+        <p id="modalSummary" class="modal-summary"></p>
+        <div id="modalGroups" class="modal-groups"></div>
+        <p class="modal-dest">Destination: <code id="modalDest"></code></p>
+        <p class="modal-note">
+          Existing files are never overwritten, and you can reverse this with Undo Last Batch.
+        </p>
+        <div class="modal-actions">
+          <button id="modalCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="modalConfirmBtn" class="btn btn-primary" type="button">Move files</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
